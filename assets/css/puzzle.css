@@ -7,6 +7,11 @@ body {
       font-family: sans-serif;
     }
     h1 { margin: 15px 0 5px; }
+    #guideText {
+      margin: 4px 0 10px;
+      font-size: 0.95rem;
+      color: #444;
+    }
     #puzzle-container {
       position: relative;
       margin-top: 10px;

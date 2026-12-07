@@ -7,7 +7,7 @@
 <style>
   /* 余白をなくして、画面いっぱいにSVGを表示する */
   html, body { margin: 0; height: 100%; overflow: hidden; }
-  svg { display: block; width: 100vw; height: 100vh; }
+  #screen { display: block; width: 100vw; height: 100vh; }
 </style>
 </head>
 <body>
@@ -163,10 +163,16 @@ function drawCube(parent, cx, cy, s) {
   drawCube(g, m.cubeX, m.y, m.cubeSize);
 })();
 
-/* スタートボタン:角丸の長方形+文字。クリックで onStart() が呼ばれる */
+/* スタートボタン:角丸の長方形+文字。クリックまたはホバーで onStart() が呼ばれる */
 (function drawButton() {
   const b = C.button;
-  const g = el('g', { style: 'cursor:pointer' }, svg);
+  const g = el('g', {
+    style: 'cursor:pointer',
+    'data-dwell-click': 'true',
+    role: 'button',
+    tabindex: '0',
+    'aria-label': b.text
+  }, svg);
   el('rect', {
     x: b.x - b.w / 2, y: b.y - b.h / 2, width: b.w, height: b.h,
     rx: b.h / 2, fill: C.colors.button
@@ -179,12 +185,19 @@ function drawCube(parent, cx, cy, s) {
   }, g);
   t.textContent = b.text;
   g.addEventListener('click', onStart);
+  g.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onStart();
+    }
+  });
 })();
 
 /* スタートを押したときの処理(画面遷移などはここに書く) */
 function onStart() {
-  console.log('start');
+  window.location.href = 'pages/select.html';
 }
 </script>
+<script src="assets/js/common.js"></script>
 </body>
 </html>
