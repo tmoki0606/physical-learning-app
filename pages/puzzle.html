@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jigsaw Puzzle</title>
+  <base href="/physical-learning-app/">
+  <link rel="stylesheet" href="assets/css/puzzle.css">
+</head>
+<body>
+
+  <h1 id="puzzleTitle">ジグソーパズル</h1>
+  <p id="guideText">ピースにカーソルを0.8秒乗せるとホールドします。正しい向き・位置に合わせると自動ではまります（別の場所に置きたいときは0.8秒止めて離せます）</p>
+  
+  <button id="connectSerialBtn" data-no-dwell>マイコン接続</button>
+  <p id="serialStatus">未接続</p>
+  
+  <div id="puzzle-container">
+    <canvas id="puzzleCanvas" width="1000" height="600"></canvas>
+  </div>
+  <div id="message"></div>
+
+  <!-- 操作ボタンの追加 -->
+  <div id="controls">
+    <button id="restartBtn">リスタート</button>
+    <button id="backBtn">マス目選択に戻る</button>
+  </div>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/puzzle.js"></script>
+</body>
+</html>
