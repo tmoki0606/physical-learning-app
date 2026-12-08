@@ -19,7 +19,8 @@ h1 {
 
 #puzzle-container {
   position: relative;
-  margin-top: 10px;
+  margin-top: 10px auto 0;
+  width: fit-content;
 }
 
 canvas {
